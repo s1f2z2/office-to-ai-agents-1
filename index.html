@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المشروع التقني النهائي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+
+        :root {
+            --bg: #0b1120;
+            --panel: #0f172a;
+            --panel-2: #1e293b;
+            --line: #334155;
+            --sky: #38bdf8;
+            --amber: #f59e0b;
+            --green: #10b981;
+            --text: #f1f5f9;
+            --muted: #cbd5e1;
+            --dim: #94a3b8;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Tajawal', 'Segoe UI', sans-serif;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.10), transparent 38%),
+                radial-gradient(circle at 85% 100%, rgba(139, 92, 246, 0.10), transparent 40%),
+                var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: clamp(14px, 4vw, 40px);
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .poster {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-top: 4px solid var(--sky);
+            border-radius: 22px;
+            width: min(920px, 100%);
+            padding: clamp(20px, 4vw, 42px);
+            box-shadow: 0 25px 60px -20px rgba(56, 189, 248, 0.25);
+        }
+
+        .share-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            background: rgba(16, 185, 129, 0.07);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 22px;
+        }
+
+        .share-btn {
+            appearance: none;
+            border: 1px solid var(--line);
+            background: var(--panel-2);
+            color: var(--text);
+            border-radius: 999px;
+            padding: 8px 16px;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .share-btn.primary {
+            background: var(--green);
+            border-color: var(--green);
+            color: #042f2e;
+        }
+
+        .share-btn:hover { transform: translateY(-1px); }
+        .share-btn:active { transform: translateY(0); }
+        .share-btn:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+        .share-note { color: var(--dim); font-size: 13px; }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--line);
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+        }
+
+        .kicker {
+            display: inline-block;
+            color: var(--dim);
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .univ-title {
+            color: var(--dim);
+            font-size: 15px;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .main-title {
+            color: var(--sky);
+            font-size: clamp(23px, 4vw, 31px);
+            font-weight: 900;
+            line-height: 1.35;
+            margin: 12px 0 6px;
+        }
+
+        .subtitle {
+            color: var(--amber);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .notice-badge {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.12);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.55);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 16px;
+        }
+
+        .section { margin-bottom: 26px; }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--sky);
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .section-title .num {
+            display: inline-grid;
+            place-items: center;
+            flex: 0 0 auto;
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            font-size: 14px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .item {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .item h3 {
+            margin: 0 0 5px;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .item h3 .icon { color: var(--amber); margin-left: 6px; }
+        .item p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+        .item .en { color: var(--sky); font-weight: 700; }
+
+        ul.clean {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        ul.clean li {
+            position: relative;
+            padding-right: 24px;
+            margin-bottom: 10px;
+            line-height: 1.7;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        ul.clean li:last-child { margin-bottom: 0; }
+        ul.clean li::before {
+            content: "✦";
+            color: var(--amber);
+            position: absolute;
+            right: 0;
+            top: 0;
+        }
+
+        .checklist li::before { content: "✓"; color: var(--green); font-weight: 900; }
+        .highlight { color: var(--sky); font-weight: 700; }
+
+        .box-email {
+            background: linear-gradient(145deg, #0b1329, #0f1b33);
+            border: 2px dashed rgba(16, 185, 129, 0.65);
+            border-radius: 16px;
+            padding: clamp(16px, 3vw, 24px);
+            margin-top: 6px;
+        }
+
+        .box-title {
+            color: var(--green);
+            font-weight: 900;
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .box-hint { font-size: 14px; margin: 0 0 16px; color: var(--muted); }
+
+        .field { margin-bottom: 14px; }
+
+        .field-label {
+            display: block;
+            color: var(--dim);
+            font-size: 13px;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .ltr {
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: isolate;
+            font-family: Consolas, 'Courier New', monospace;
+        }
+
+        .code-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .code-row .code { flex: 1 1 260px; }
+
+        .copy-btn {
+            appearance: none;
+            border: 1px solid var(--line);
+            background: var(--panel-2);
+            color: var(--sky);
+            border-radius: 8px;
+            padding: 7px 12px;
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .copy-btn:hover { background: #27364d; }
+        .copy-btn:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+        .send-alert {
+            background: rgba(16, 185, 129, 0.10);
+            border: 1px solid rgba(16, 185, 129, 0.55);
+            border-right: 5px solid var(--green);
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .send-alert strong { color: var(--green); font-size: 15px; }
+
+        .code {
+            display: block;
+            background: var(--panel-2);
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 10px 12px;
+            color: var(--green);
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .code.ltr { text-align: right; }
+        .code.sky { color: var(--sky); }
+        .code.amber { color: var(--amber); }
+
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-top: 8px;
+        }
+
+        .examples span { font-size: 13px; color: var(--dim); }
+        .examples b { color: var(--amber); font-weight: 700; }
+
+        details {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 11px 16px;
+            color: var(--sky);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        summary:focus-visible { outline: 2px solid var(--sky); outline-offset: -2px; }
+
+        .mail-body {
+            white-space: pre-wrap;
+            line-height: 1.9;
+            font-size: 14px;
+            color: var(--muted);
+            padding: 0 16px 16px;
+            margin: 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 26px;
+            border-top: 1px solid var(--line);
+            padding-top: 16px;
+            color: var(--dim);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .notice-badge { font-size: 13px; padding: 7px 12px; }
+            .code.ltr { text-align: left; }
+            .code { font-size: 13px; }
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: var(--bg) !important;
+                color: var(--text) !important;
+                display: block !important;
+                overflow: visible !important;
+            }
+
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .poster {
+                width: 210mm !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 10mm 12mm !important;
+                border: 0 !important;
+                border-top: 4px solid var(--sky) !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+
+            .share-bar, .screen-only { display: none !important; }
+            details { overflow: visible !important; }
+
+            .section, .box-email, .send-alert, details, .item {
+                break-inside: auto !important;
+                page-break-inside: auto !important;
+            }
+
+            h1, h2, h3, .section-title, .field-label, .box-title {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
+            li, p { orphans: 3; widows: 3; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster">
+    <div class="share-bar screen-only" aria-label="أدوات المشاركة">
+        <button id="downloadHtml" class="share-btn primary" type="button">💾 تحميل HTML</button>
+        <button id="savePdf" class="share-btn" type="button">🖨️ حفظ PDF</button>
+        <span class="share-note">شارك الملفين معاً — الأولى HTML والثانية PDF</span>
+    </div>
+
+    <div class="header">
+        <span class="kicker">إعلان التسليم · المشروع التقني النهائي</span>
+        <p class="univ-title">جامعة محمد خيضر - بسكرة | كلية الآداب واللغات الأجنبية</p>
+        <h1 class="main-title">المشروع التقني: تطور أدوات الإنتاجية والـ AI Agents</h1>
+        <div class="subtitle">From Classic Office to AI Agents &amp; Modern Workspaces</div>
+        <div class="notice-badge">⚠️ التقييم يعتمد 100% على جودة الملف والتصميم والبحث (بدون إلقاء شفهي)</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title"><span class="num">1</span> محاور العمل الإلزامية داخل العرض</div>
+        <div class="grid">
+            <div class="item">
+                <h3><span class="icon">◆</span> <span class="en">Classic Office</span></h3>
+                <p>لمحة عن حزمة Office التقليدية، وأين تكمن حدودها وصعوبة أتمتتها.</p>
+            </div>
+            <div class="item">
+                <h3><span class="icon">◆</span> <span class="en">AI &amp; AI Agents</span></h3>
+                <p>الفارق بين الذكاء النصي العادي ووكلاء الذكاء الاصطناعي (AI Agents).</p>
+            </div>
+            <div class="item">
+                <h3><span class="icon">◆</span> <span class="en">Modern Tools</span></h3>
+                <p>استعراض البدائل العصرية مثل: Craft، Notion، وأدوات Markdown.</p>
+            </div>
+            <div class="item">
+                <h3><span class="icon">◆</span> لماذا البدائل؟</h3>
+                <p>لماذا تتعامل الـ AI Agents مع البرامج الحديثة أسهل وأسرع من Office التقليدي؟</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title"><span class="num">2</span> معايير التنقيط الصارمة</div>
+        <ul class="clean">
+            <li><strong>قوة الإخراج البصري:</strong> قواعد احترافية (قاعدة 6×6، تباين الألوان، خطوط أنيقة، عدم حشو النصوص).</li>
+            <li><strong>دقة الفهم والعمق:</strong> إجابة ذكية ومقنعة عن سبب توافق الـ Agents مع البيئات الحديثة.</li>
+            <li><strong>الانضباط في الإرسال:</strong> احترام صيغة الإيميل والعنوان الموحد بدقة.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-title"><span class="num">3</span> ما يجب أن يظهر في العرض (أظهر فهمك وشخصيتك)</div>
+        <ul class="clean">
+            <li><strong>خطك الخاص:</strong> لا تستخدم النمط الافتراضي (Default). اختر خطاً واضحاً وثبّته في كل الشرائح.</li>
+            <li><strong>أحجام واضحة:</strong> عنوان كبير، عناوين فرعية أصغر، ونص أساسي مريح (لا تقل عن 18 نقطة). لا تخلط بين أحجام متقاربة.</li>
+            <li><strong>خلفية مدروسة:</strong> لون واحد أو تدرج بسيط، تباين كافٍ بين النص والخلفية، وبدون صور تشرّد الانتباه.</li>
+            <li><strong>قاعدة 6×6:</strong> لا أكثر من 6 كلمات في السطر ولا 6 أسطر في الشريحة.</li>
+            <li><strong>لون مميز واحد:</strong> استخدم لوناً واحداً للكلمات المفتاحية فقط، لا تكثر الألوان.</li>
+            <li><strong>فراغات مقصودة:</strong> اترك مساحة بيضاء؛ الشريحة ليست صفحة نص.</li>
+            <li><strong>بصرياً أولاً:</strong> مقارنة بسيطة أو مخطط أو أيقونة بدل فقرة طويلة.</li>
+            <li><strong>لمستك الشخصية:</strong> أضف مثالاً من تجربتك أو رأيك أو طريقة شرحك؛ أظهر كيف فهمت، لا ما حفظته.</li>
+            <li><strong>أسلوبك لا النسخ:</strong> اكتب بأسلوبك حتى لو استخدمت مصادر؛ لا تنقل فقرات جاهزة.</li>
+            <li><strong>هوية واضحة:</strong> اسمك ورقم فوجك في أول شريحة وآخرها، لأن العمل فردي.</li>
+            <li><strong>عدد الشرائح متروك لك:</strong> المهم أن يكون العرض موجزاً وواضحاً، لا أن تكثر الشرائح.</li>
+            <li><strong>مراجعة قبل التصدير:</strong> الإملاء، الأرقام، الروابط، وترتيب الأفكار.</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-title"><span class="num">4</span> بروتوكول التسليم عبر الإيميل</div>
+
+        <div class="box-email">
+            <div class="box-title">📨 أرسل العرض بصيغة PDF أو PPTX إلى العنوان التالي</div>
+            <p class="box-hint">العمل <strong>فردي لكل طالب</strong>؛ رقم الفوج في العنوان للتنظيم فقط، وليس معناه عمل جماعي. بدّل <span class="highlight">[رقم_فوجك]</span> برقم فوجك:</p>
+
+            <div class="field">
+                <span class="field-label">صيغة العنوان:</span>
+                <div class="code-row">
+                    <span class="code ltr">mohamed.benzeid+g[رقم_فوجك]@univ-biskra.dz</span>
+                    <button class="copy-btn screen-only" type="button" data-copy="mohamed.benzeid+g1@univ-biskra.dz">نسخ مثال g1</button>
+                </div>
+                <div class="examples">
+                    <span>الفوج 1 ← <b dir="ltr">mohamed.benzeid+g1@univ-biskra.dz</b></span>
+                    <span>الفوج 3 ← <b dir="ltr">mohamed.benzeid+g3@univ-biskra.dz</b></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <span class="field-label">عنوان الرسالة (Objet) — الصيغة الإلزامية (عمل فردي):</span>
+                <div class="code-row">
+                    <span class="code sky ltr">[Nom Prénom] - Projet Bureautique &amp; AI</span>
+                    <button class="copy-btn screen-only" type="button" data-copy="[Nom Prénom] - Projet Bureautique &amp; AI">نسخ الصيغة</button>
+                </div>
+                <div class="examples">
+                    <span>مثال جاهز: <b dir="ltr">[Mohamed Ben Zeid] - Projet Bureautique &amp; AI</b></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <span class="field-label">مثال لتسمية الملف المرفق (اختياري لكنه أوضح):</span>
+                <span class="code amber ltr">Projet_Mohamed_Ben_Zeid.pdf</span>
+            </div>
+
+            <div class="field">
+                <span class="field-label">نص الإيميل — رسالة رسمية (عربي / إنجليزي / فرنسي):</span>
+
+                <details open="">
+                    <summary>مثال بالعربية</summary>
+                    <p class="mail-body">الأستاذ محمد بن زيد، تحية طيبة وبعد،
+
+أرسل إليك ملف المشروع التقني بعنوان «تطور أدوات الإنتاجية والـ AI Agents»، من إنجازي الفردي باسم محمد بن زيد. تناول العمل محاور Office التقليدي وحدوده، والفرق بين الذكاء النصي ووكلاء الذكاء الاصطناعي، والبدائل الحديثة مثل Notion وCraft، مع توضيح سبب سهولة تعامل الـ Agents مع هذه البيئات.
+
+الملف مرفق بصيغة PDF، وقد راعيت فيه معايير التصميم والبحث المطلوبة.
+
+شكراً لوقتكم واهتمامكم،
+مع خالص التقدير،
+محمد بن زيد</p>
+                </details>
+
+                <details open="">
+                    <summary>Exemple en français</summary>
+                    <p class="mail-body ltr">Bonjour Monsieur Mohamed Ben Zeid,
+
+Veuillez trouver ci-joint mon projet technique individuel intitulé « De l'Office classique aux AI Agents », réalisé par Mohamed Ben Zeid. Nous y présentons les limites des outils classiques, la différence entre l'IA textuelle et les agents IA, ainsi que les alternatives modernes (Notion, Craft, Markdown), et nous expliquons pourquoi ces environnements sont plus adaptés aux agents.
+
+Le fichier est joint au format PDF.
+
+Cordialement,
+Mohamed Ben Zeid</p>
+                </details>
+
+                <details open="">
+                    <summary>Example in English</summary>
+                    <p class="mail-body ltr">Dear Mr. Mohamed Ben Zeid,
+
+Please find attached my individual technical project "From Classic Office to AI Agents", submitted by Mohamed Ben Zeid. It covers the limits of classic Office, the difference between text-based AI and AI Agents, modern alternatives such as Notion and Craft, and why these tools work better with AI Agents.
+
+The file is attached in PDF format.
+
+Kind regards,
+Mohamed Ben Zeid</p>
+                </details>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title"><span class="num">✓</span> قبل الضغط على Send</div>
+        <div class="send-alert">
+            <strong>✅ تأكد أنك أرسلت الملف، وأرسلته بشكل صحيح!</strong><br>
+            راجع ثلاث نقاط قبل أن تغلق الإيميل: العنوان الصحيح برقم فوجك، والملف مرفق فعلاً بصيغة PDF أو PPTX، وعنوان الرسالة مطابق للصيغة المطلوبة. أي إرسال ناقص أو خاطئ يعني أن العمل لم يصل.
+        </div>
+        <ul class="clean checklist">
+            <li>الملف بصيغة <strong>PDF</strong> أو <strong>PPTX</strong> ومُرفق فعلاً.</li>
+            <li>العمل فردي باسم الطالب، وليس عملاً جماعياً.</li>
+            <li>رقم الفوج في العنوان صحيح (g1، g3، ...) للتنظيم فقط.</li>
+            <li>عنوان الرسالة مكتوب بالصيغة: <span dir="ltr">[Nom Prénom] - Projet Bureautique &amp; AI</span>.</li>
+            <li>الرسالة محترمة وتوضّح محاور العمل باختصار.</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        آخر أجل للتسليم يحدد داخل القاعة | بالتوفيق للجميع — أستاذ المادة: أ. بن زيد
+    </div>
+</div>
+
+<script>
+(function () {
+    var downloadBtn = document.getElementById('downloadHtml');
+    var pdfBtn = document.getElementById('savePdf');
+    var details = Array.prototype.slice.call(document.querySelectorAll('details'));
+    var previousStates = [];
+
+    downloadBtn.addEventListener('click', function () {
+        var source = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        var blob = new Blob([source], { type: 'text/html;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'index.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+
+    pdfBtn.addEventListener('click', function () {
+        window.print();
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.copy-btn'), function (btn) {
+        btn.addEventListener('click', function () {
+            var text = btn.getAttribute('data-copy') || '';
+            function done() {
+                var old = btn.textContent;
+                btn.textContent = '✓ تم النسخ';
+                window.setTimeout(function () { btn.textContent = old; }, 1600);
+            }
+            function fallback() {
+                var area = document.createElement('textarea');
+                area.value = text;
+                area.setAttribute('readonly', '');
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(area);
+                done();
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, fallback);
+            } else {
+                fallback();
+            }
+        });
+    });
+
+    var originalTitle = document.title;
+
+    window.addEventListener('beforeprint', function () {
+        document.title = '';
+        previousStates = details.map(function (d) {
+            var wasOpen = d.open;
+            d.open = true;
+            return wasOpen;
+        });
+    });
+
+    window.addEventListener('afterprint', function () {
+        document.title = originalTitle;
+        details.forEach(function (d, i) {
+            d.open = previousStates[i];
+        });
+    });
+})();
+</script>
+
+
+
+</body></html>
